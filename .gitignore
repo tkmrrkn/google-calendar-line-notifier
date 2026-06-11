@@ -1,0 +1,9 @@
+# clasp の接続設定（環境固有のスクリプトIDを含む）
+.clasp.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ログ
+*.log
