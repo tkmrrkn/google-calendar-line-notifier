@@ -74,8 +74,13 @@ function checkCalendarUpdates() {
 
       (response.items || []).forEach(event => {
         if (event.status === 'cancelled') {
-          sendDeletedEventNotification(event);
-          delete eventCache[event.id];
+          // キャッシュに存在する（＝これまで把握していた）予定だけを削除として通知する。
+          // 繰り返し予定の1回分キャンセルや辞退した招待なども status:'cancelled' で
+          // 流れてくるため、未把握のものを通知すると「削除していないのに削除通知」が頻発する。
+          if (eventCache[event.id]) {
+            sendDeletedEventNotification(event);
+            delete eventCache[event.id];
+          }
           return;
         }
 
